@@ -1,59 +1,65 @@
-name: Deploy Vite React site to GitHub Pages
 
-on:
-  push:
-    branches: ["main"]
-  workflow_dispatch:
+Skip to content
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    eclipsecl
+    eclipsecl.github.io
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+Repository navigation
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    Settings
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
+Files
+tT
 
-      - name: Install dependencies
-        run: npm ci
+.github/workflows
 
-      - name: Build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: npm run build
+deploy.yml
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+    eploy Vite React site to GitHub Pages
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
+public
+src
+README.md
+eslint.config.js
+index.html
+package-lock.json
+package.json
+supabase.ts
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    vite.config.ts
 
-    runs-on: ubuntu-latest
-    needs: build
+    eclipsecl.github.io/.github
 
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+/workflows/
+eclipsecl
+eclipsecl
+Fix workflow file for deploying Vite React site
+b829c90
+ · 
+Sep 3, 2026
+Name	Last commit message
+	Last commit date
+..
+deploy.yml
+	
+Create deploy.yml
+	
+Sep 3, 2026
+eploy Vite React site to GitHub Pages
+	
+Fix workflow file for deploying Vite React site
+	
+Sep 3, 2026
